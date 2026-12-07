@@ -1,15 +1,22 @@
 name: Check community
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
+env:
+  NX_DAEMON: 'false'
 jobs:
-  check:
+  community-workspace:
+    name: Community workspace
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 22.22.0
           cache: npm
       - run: npm ci
       - run: npm run check
