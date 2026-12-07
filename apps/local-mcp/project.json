@@ -1,0 +1,12 @@
+{
+  "name": "local-mcp",
+  "projectType": "application",
+  "implicitDependencies": [
+    "tokens"
+  ],
+  "targets": {
+    "build": {
+      "command": "esbuild {projectRoot}/index.ts --bundle --platform=node --tsconfig=tsconfig.base.json --outfile={projectRoot}/dist/app.cjs"
+    }
+  }
+}
